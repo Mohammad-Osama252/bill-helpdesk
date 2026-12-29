@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# downloaded challenge material (bills, templates, guide)
+data/
+truth/
+
+# local build and cache
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.pytest_cache/
+.streamlit/secrets.toml
+node_modules/

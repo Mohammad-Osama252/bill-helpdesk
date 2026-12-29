@@ -1,0 +1,2 @@
+# Keep CSV bytes exactly as written; no line-ending conversion on Windows
+*.csv -text
