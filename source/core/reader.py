@@ -161,6 +161,8 @@ def apply_rules(record: BillRecord) -> BillRecord:
     record = record.model_copy(deep=True)
     bill, extras = record.level1, record.extras
 
+    if bill.tariff is not None:
+        bill.tariff = bill.tariff.strip() or None  # spaces around the code are not part of it
     bill.charges = [c for c in bill.charges if c.amount != 0]
     bill.taxes = [t for t in bill.taxes if t.amount != 0]
     for charge in bill.charges:

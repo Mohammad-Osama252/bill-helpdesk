@@ -98,5 +98,12 @@ class Reading(unittest.TestCase):
             reader.read_bill(SETTINGS, self.image.with_suffix(".pdf"))
 
 
+class Tariff(unittest.TestCase):
+    def test_spaces_around_the_tariff_are_removed(self):
+        record = load("IESCO_0004")
+        record.level1.tariff = " A-1a(01) "
+        self.assertEqual(reader.apply_rules(record).level1.tariff, "A-1a(01)")
+
+
 if __name__ == "__main__":
     unittest.main()
