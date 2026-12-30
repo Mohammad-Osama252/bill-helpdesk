@@ -148,7 +148,9 @@ payment-wording and identifier checks apply, with one retry, then a reply withou
 - Questions and row order come from the blank templates in `source/templates/`.
 - If the bill folder matches the template's bill_ids, keep the template rows and order.
 - For any other folder, apply the same 12 questions to each bill, sorted by bill_id.
-- A bill that fails to read stops the CSV being written, with a clear message. No empty cells.
+- A bill that fails to read or answer stops the CSVs being written, with a clear message. No empty cells.
+  The other bills are still tried, and their cached replies are reused on the next run.
+- Both files are validated in a temporary folder before they replace the files in `output/`.
 
 ## 10. Done means
 | Stage | Done when |

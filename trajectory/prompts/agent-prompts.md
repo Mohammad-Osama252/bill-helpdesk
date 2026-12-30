@@ -25,3 +25,6 @@ Do stage 5
 
 ## 2026-12-30, stage 6
 Do stage 6
+
+## 2026-12-30, stage 7
+Do stage 7

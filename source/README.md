@@ -1,6 +1,6 @@
 # Bill Helpdesk (Challenge 002)
 
-Status: stage 6 (answering). The CSV command and the app are not built yet.
+Status: stage 7 (CSV generation). The app is not built yet.
 
 ## Runtime
 Python 3.13. Dependencies are pinned in `requirements.txt`.
@@ -42,6 +42,20 @@ each reply in `.cache/`; add `--fresh` to call again.
 Python calculates every figure and builds a plain answer. Gemini rewords it, and the rewording
 is used only if it passes the checks in `core/answer.py`. `[model]` or `[built-in]` shows which
 was used. `--plain` skips the answering call; `--fresh` asks for new wording.
+
+## Generate the CSV files
+From a folder of bill images to `output/level1.csv` and `output/level2.csv`:
+```powershell
+.\.venv\Scripts\python.exe source\run.py data\test\bills
+.\.venv\Scripts\python.exe source\validate.py
+```
+This makes two model calls per bill (read and word the answers). Replies are cached in `.cache/`,
+so if a run stops on a rate limit, run the same command again. Nothing is written unless every
+bill succeeds and both files pass the checks. `--fresh` ignores the cache.
+
+`bill_id` is the image file name without its extension. The 10 template bills keep the template's
+row order; any other folder gets the same 12 questions per bill, sorted by `bill_id`
+(check those with `validate.py --bills <folder> --out <folder>`).
 
 ## AI usage
 - Solution: Google Gemini API, model set by `MODEL_NAME` (`gemini-helium`).
