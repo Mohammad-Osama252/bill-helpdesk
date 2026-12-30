@@ -67,8 +67,10 @@ extras
   if shown, merged into one row per month, oldest first. Read the year from the chart
   headings or the month label. Keep each amount, payment and payment date on the table
   row where it is printed, even if the date looks unrelated to that month. Units can be
-  negative. If a cell is printed but overlapped, cut off or unclear (including a
-  possible hidden minus sign), set it to null and list it in unreadable.
+  negative. The first row is often printed over the column headings: look closely, and
+  if every digit of a cell can still be made out, copy it. Set a cell to null and list it
+  in unreadable only if a digit cannot be made out, it is cut off, or a minus sign may be
+  hidden under other text in a column that has negative values.
   A blank cell is null and is not listed.
 - fuel_adjustments: each non-zero FPA or FCA amount, with the month and units printed
   for it, on the line or in an English or Urdu note. month is null if none is printed.
