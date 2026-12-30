@@ -1,6 +1,6 @@
 # Bill Helpdesk (Challenge 002)
 
-Status: stage 1 (setup). App and CSV commands are not built yet.
+Status: stage 4 (bill reading). App and CSV commands are not built yet.
 
 ## Runtime
 Python 3.13. Dependencies are pinned in `requirements.txt`.
@@ -23,6 +23,16 @@ data\train\bills\        5 images
 data\test\bills\         10 images
 data\test\csv\           level1.csv, level2.csv
 ```
+
+## Test and score the reader
+```powershell
+cd source
+..\.venv\Scripts\python.exe -m unittest discover -s tests -v
+cd ..
+.\.venv\Scripts\python.exe source\eval.py
+```
+The tests need no API key. `eval.py` calls Gemini once per training bill and caches
+each reply in `.cache/`; add `--fresh` to call again.
 
 ## AI usage
 - Solution: Google Gemini API, model set by `MODEL_NAME` (`gemini-helium`).

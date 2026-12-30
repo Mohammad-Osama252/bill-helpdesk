@@ -32,6 +32,9 @@ The guide does not cover this.
   units are printed, it is null.
 - Registers with no labels: readings and units are null, as import cannot be told from export.
 
+- In code: a row labelled "Total" wins, then a single row. Otherwise export rows are dropped
+  ("Import" on KE, "Export" elsewhere) and the readings are used only if one labelled row is left.
+
 ## 4. Level 1 on particular layouts (assumption)
 - LESCO and IESCO summary block: "Total Electricity Charges" is one `energy` line. A printed subsidy is a
   negative `subsidy` line. `total_charges` is "Net Electricity Charges".

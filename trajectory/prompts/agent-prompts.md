@@ -16,3 +16,6 @@ Read the participant guide, playbook, STATUS.md, level1.csv and
 level2.csv. List the requirements and anything unclear or
 contradictory, including any mismatch between the guide and the
 CSV templates. Then start stage 1. I'm on Windows.
+
+## 2026-12-30, stage 4
+Do stage 4: Attaching the 5 training bills, `source/core/llm.py` and `source/core/config.py`.
