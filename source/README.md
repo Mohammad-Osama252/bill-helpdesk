@@ -125,3 +125,5 @@ Prompts and chat history are in `../trajectory/`.
 - The number check cannot catch two correct figures swapped within a sentence.
 - Free-tier rate limits can slow or stop a run. The code waits and retries twice, then reports the error.
 - On the free Gemini tier, Google may use submitted content. Do not send real, unmasked customer bills.
+
+## Demo videohttps://www.loom.com/share/bc74bd5db08949d089637acb5b653775
