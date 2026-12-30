@@ -160,5 +160,5 @@ payment-wording and identifier checks apply, with one retry, then a reply withou
 | 5 Checks and maths | Tests pass on hand-worked numbers |
 | 6 Answers | All 12 verified on one bill per provider |
 | 7 CSVs | Validator passes with 10 and 120 rows |
-| 8 App | All 7 required functions and error messages work |
+| 8 App | All 8 requirements in guide section 7.1 work |
 | 9 Submit | A fresh clone runs from the README alone |
