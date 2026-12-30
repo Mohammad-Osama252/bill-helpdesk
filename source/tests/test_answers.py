@@ -8,6 +8,7 @@ from unittest import mock
 from core import answer
 from core.answer import FALLBACK, AnswerError, answer_bill, ask_about_bill, load_questions
 from core.config import Settings
+from core.facts import damaged_date
 from core.llm import ModelError
 from core.privacy import find_identifiers
 from core.schema import BillRecord
@@ -123,6 +124,28 @@ class Typed(Base):
     def test_blank_question(self):
         with self.assertRaises(AnswerError):
             ask_about_bill(SETTINGS, load("KESC_0008"), "  ")
+
+    def test_staff_note_is_retried_and_not_sent_to_the_customer(self):
+        note = json.dumps({"answer": "The charges also need review against the bill image."})
+        good = json.dumps({"answer": "You used 151 units."})
+        with mock.patch.object(answer, "ask", side_effect=[note, good]) as ask:
+            result = ask_about_bill(SETTINGS, load("KESC_0008"), "How many units?")
+        self.assertEqual((ask.call_count, result.text), (2, "You used 151 units."))
+        self.assertNotIn("Needs review", ask.call_args.args[1])
+
+
+class LateDate(unittest.TestCase):
+    def test_damaged_late_date(self):
+        for printed, due, expected in (
+                ("Till 01--CT", "2026-09-28", ("01--CT", "1 October 2026")),
+                ("After 02--AN", "2026-12-28", ("02--AN", "2 January 2027")),
+                ("Till 01--CT", "2026-05-28", None),  # October is not just after the due date
+                ("Till 01--CT", None, None),
+                ("Till 01--R", "2026-03-28", None),  # March or April
+                ("Till 15-OCT-26", "2026-10-12", None),
+                ("Upto 04/05/26", "2026-04-29", None)):
+            with self.subTest(printed, due=due):
+                self.assertEqual(damaged_date(printed, due), expected)
 
 
 class Privacy(unittest.TestCase):

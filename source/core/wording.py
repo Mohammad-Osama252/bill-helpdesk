@@ -110,7 +110,9 @@ def q4(f):
                 "calculated") else ""
             part += f", a surcharge of {money(e['surcharge'])}{how}"
         parts.append(part)
-    return f"{due} If paid late, {'; '.join(parts)}."
+    unclear = "".join(f' The bill prints this date unclearly as "{printed}"; it is read as {day}.'
+                      for printed, day in f.get("dates_printed_unclearly", {}).items())
+    return f"{due} If paid late, {'; '.join(parts)}.{unclear}"
 
 
 def q5(f):

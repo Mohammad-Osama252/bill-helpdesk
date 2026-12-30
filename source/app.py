@@ -127,6 +127,8 @@ def history(case):
     if any(row.units is not None for row in rows):
         st.bar_chart([{"Month": row.month, "Units": row.units} for row in rows],
                      x="Month", y="Units")
+    st.caption("These figures were read from the image. Small print can be misread, so compare "
+               "a month with the image before quoting it.")
     table([{"Month": cases.month_text(row.month), "Units": cases.plain(row.units),
             "Billed": cases.amount(row.billed_amount), "Payment": cases.amount(row.payment),
             "Unreadable": ", ".join(row.unreadable).replace("_", " ")} for row in rows])
@@ -213,6 +215,8 @@ def helpdesk(settings):
     with left:
         st.image(case.image, caption=case.name, width="stretch")
     with right:
+        if case.photo:
+            st.warning(cases.PHOTO_WARNING)
         tabs = st.tabs(["Details", "Bill check", "Questions and reply", "History"])
         with tabs[0]:
             details(case)
@@ -245,11 +249,11 @@ def results_page(settings):
             results = generate(settings, Path(folder.strip()), Path(out_dir.strip()),
                                progress=st.write)
         except ResultsError as exc:
-            status.update(label="Not generated", state="error")
+            status.update(label="Not generated", state="error", expanded=True)
             st.error(str(exc))
             return
         except Exception as exc:
-            status.update(label="Not generated", state="error")
+            status.update(label="Not generated", state="error", expanded=True)
             st.error(f"{UNEXPECTED}{type(exc).__name__}")
             return
         status.update(label="Done", state="complete")

@@ -22,6 +22,9 @@ from .schema import BillRecord
 from .wording import day, money, num
 
 NOT_AVAILABLE = "Not available"
+PHOTO_LIMIT = 3.2  # the 12 clean challenge bills measure 3.8 or more, the 3 photos 2.7 or less
+PHOTO_WARNING = ("This image looks like a photo or is tilted, so small figures can be misread. "
+                 "Compare the details and the history with the image before replying.")
 PROVIDERS = {"KE": "K-Electric"}
 
 
@@ -34,10 +37,41 @@ class Case:
     checks: list[CheckResult]
     status: str
     reasons: list[str]
+    photo: bool = False  # advice for staff only: the status rule does not use it
 
 
 def image_key(image: bytes) -> str:
     return hashlib.sha256(image).hexdigest()[:16]
+
+
+def straightness(image: bytes) -> float | None:
+    """How sharply the page's rows line up: about 4 for a clean scan, less for a photo.
+
+    Rows of print and ruled lines stand out when a page is flat and straight. Turning a clean scan
+    by one degree blurs them, but a tilted, creased or curved page has little to lose.
+    None if the image has no rows to measure.
+    """
+    try:
+        with Image.open(io.BytesIO(image)) as picture:
+            page = picture.convert("L")
+    except (OSError, ValueError):
+        return None
+    page.thumbnail((700, 700))
+    width, height = page.size
+    inner = (width // 6, height // 6, width - width // 6, height - height // 6)
+
+    def contrast(angle):
+        turned = page.rotate(angle, Image.Resampling.BILINEAR, fillcolor=255).crop(inner)
+        rows = list(turned.resize((1, turned.height), Image.Resampling.BOX).tobytes())
+        return sum((a - b) ** 2 for a, b in zip(rows, rows[1:]))
+
+    turned = (contrast(-1) + contrast(1)) / 2
+    return contrast(0) / turned if turned else None
+
+
+def looks_like_photo(image: bytes) -> bool:
+    value = straightness(image)
+    return value is not None and value < PHOTO_LIMIT
 
 
 def open_case(settings: Settings, name: str, image: bytes) -> Case:
@@ -60,7 +94,8 @@ def open_case(settings: Settings, name: str, image: bytes) -> Case:
         raise ReadError(f"{name}: the file could not be processed. {exc}") from exc
     checks = bill_checks(record)
     status, reasons = case_status(record.level1, checks)
-    return Case(image_key(image), name, image, record, checks, status, reasons)
+    return Case(image_key(image), name, image, record, checks, status, reasons,
+                looks_like_photo(image))
 
 
 # ---------- text for the screen ----------

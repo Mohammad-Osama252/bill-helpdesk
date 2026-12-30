@@ -12,6 +12,10 @@ RETRY_STATUS = {429, 500, 502, 503, 504}  # rate limit or a busy server
 RETRY_WAITS = (20, 40)  # seconds
 
 
+BAD_KEY = ("Gemini did not accept the API key. Check GEMINI_API_KEY in source/.env, "
+           "then restart the app.")
+
+
 class ModelError(Exception):
     """The model call failed or returned nothing."""
 
@@ -62,6 +66,8 @@ def ask(
                 print(f"Model busy or rate limited ({status}). Retrying in {wait}s.")
                 time.sleep(wait)
                 continue
+            if status == 401 or "API_KEY_INVALID" in str(exc) or "API key not valid" in str(exc):
+                raise ModelError(BAD_KEY, 401) from exc  # not 400: a retry cannot help
             raise ModelError(f"{type(exc).__name__}: {exc}", status) from exc
 
     text = (interaction.output_text or "").strip()

@@ -117,7 +117,10 @@ Prompts and chat history are in `../trajectory/`.
 - Meter readings are null when a bill has several registers and no single billed pair.
 - Billed amounts in the history can include arrears, which can raise the monthly set-aside estimate (Q11).
 - K-Electric bills may print only a few months of amounts and payments. The answers say how many were used.
-- Text printed over other text, such as a late-payment date, may be read or quoted imperfectly.
+- Text printed over other text may be read or quoted imperfectly. A late date with missing letters, such as
+  "01--CT", is given as a full date only if it fits one month just after the due date, and the answer says so.
+- Small print in a photo can be misread, and the bill checks cannot catch a wrong history figure. The app
+  warns when an image looks like a photo or is tilted.
 - The identifier scan finds number patterns, not names or addresses.
 - The number check cannot catch two correct figures swapped within a sentence.
 - Free-tier rate limits can slow or stop a run. The code waits and retries twice, then reports the error.

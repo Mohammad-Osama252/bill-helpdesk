@@ -16,12 +16,10 @@ These come from reading the code, checking the current output and trying some ca
 
 | Tests | Why |
 | --- | --- |
-| TC-047-B1 | The late date "01--CT" is quoted as it is, with no note |
 | TC-042-F1 | An answer in Urdu passes the wording checks |
 | TC-043-F1 | With no meter details read, Q1 still says "standard connection" |
 | TC-054-F1 | With no current bill, Q11 averages the other months and does not say this month is missing |
 | TC-057-B1 | Wording that turns a credit into an amount owed passes the number check |
-| TC-066-I1, CT-3 | A wrong API key shows a long raw error |
 | TC-075-I1, TC-075-B1 | An unreadable charge or tax line cannot be reported |
 | TC-096-N1, TC-096-I1, TC-096-B1 | The chat history is not in the repo yet |
 | TC-098-I1, TC-098-B1 | Prompts for stages 2 and 3 are not listed |

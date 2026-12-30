@@ -56,6 +56,17 @@ class Helpers(unittest.TestCase):
         self.assertEqual(cases.amount(3430.24), "PKR 3,430.24")
         self.assertEqual(cases.plain(5949.08), "5949.08")
 
+    def test_photo_or_tilted_page_is_noticed(self):
+        page = Image.new("RGB", (600, 800), "white")
+        for top in range(40, 780, 24):
+            page.paste("black", (40, top, 560, top + 6))
+        for angle, photo in ((0, False), (5, True), (-4, True)):
+            buffer = io.BytesIO()
+            page.rotate(angle, expand=True, fillcolor="gray").save(buffer, "PNG")
+            with self.subTest(angle):
+                self.assertEqual(cases.looks_like_photo(buffer.getvalue()), photo)
+        self.assertFalse(cases.looks_like_photo(png()))
+
     def test_draft_reply(self):
         case = open_case()
         text = cases.draft_reply(case, "Your units are 151.")

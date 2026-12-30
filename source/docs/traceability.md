@@ -4,11 +4,12 @@ Checked on 30 December 2026 against commit d457716 plus the prompt fix for overl
 
 Sources: **G** is the participant guide (with its section number), **SPEC** is `SPEC.md`, **AGENTS** is `source/AGENTS.md`.
 Paths are from the repo root, with the line number after that fix.
+R047 and R066 were fixed later the same day, so some line numbers have moved.
 
 | Status | Meaning | Count |
 | --- | --- | --- |
-| done | Built, and it works in what was checked | 93 |
-| partial | Built, but with a gap or a wrong result | 8 |
+| done | Built, and it works in what was checked | 95 |
+| partial | Built, but with a gap or a wrong result | 6 |
 | missing | Not found | 7 (4 optional) |
 | unclear | The docs leave it open, or it cannot be confirmed from the files | 4 |
 | **Total** | | **112** |
@@ -17,9 +18,8 @@ Paths are from the repo root, with the line number after that fix.
 
 1. **The chat history is missing (R096).** The guide requires it, and `trajectory/chats/` is empty.
 2. **An unreadable charge or tax line cannot be reported (R075).** The bill check would show Doesn't match, not Can't check.
-3. **An invalid API key gives a confusing error (R066).**
-4. **Two Level 1 readings of the guide are open (R022, R024).** Null readings for peak and off-peak meters, and FPA added as a charge line.
-5. **The deadline is stated two ways (R100).** Wednesday 30 December, the date being used, and Sunday.
+3. **Two Level 1 readings of the guide are open (R022, R024).** Null readings for peak and off-peak meters, and FPA added as a charge line.
+4. **The deadline is stated two ways (R100).** Wednesday 30 December, the date being used, and Sunday.
 
 ## What was checked
 
@@ -96,7 +96,7 @@ Paths are from the repo root, with the line number after that fix.
 | R044 | SPEC 5 Q2 | Highest month in the last 12, with ties | `source/core/facts.py:129` `q2_highest` | done | IESCO_0002 now gives Aug 2025 (721). |
 | R045 | SPEC 5 Q3 | FPA/FCA amount and month; never infer the month | `source/core/facts.py:147` `q3_fuel` | done |  |
 | R046 | SPEC 5 Q3 | Mention GST or duty on FPA separately | `source/core/facts.py:154` | partial | A general sentence only. LESCO_0008 prints GST 35 and duty 2.90 on FPA, and the answer does not give them. |
-| R047 | SPEC 5 Q4 | List each late amount, its date and surcharge | `source/core/facts.py:164` `q4_late` | partial | Amounts are right. LESCO_0001 and LESCO_0002 quote the garbled "01--CT"; the payment slip on the same bills shows it is 1 Oct 2026. |
+| R047 | SPEC 5 Q4 | List each late amount, its date and surcharge | `source/core/facts.py:164` `q4_late` | done | The garbled "01--CT" on LESCO_0001 and LESCO_0002 is given as 1 October 2026, with a note that it is printed unclearly. |
 | R048 | SPEC 5 Q5 | Compare with the same month last year | `source/core/facts.py:187` `q5_last_year` | done | IESCO_0002 now gives 45 units fewer (6.2%). |
 | R049 | SPEC 5 Q6 | Average monthly units against this month | `source/core/facts.py:205` `q6_average` | done | IESCO_0002 now gives 344.1 over 12 months. |
 | R050 | SPEC 5 Q7 | Summer against winter | `source/core/facts.py:228` `q7_seasons` | done | IESCO_0002 now includes Feb 2026: 1,140 units more in summer. |
@@ -120,7 +120,7 @@ Paths are from the repo root, with the line number after that fix.
 | R063 | G7.1.5 | Answer a typed question about the selected bill | `source/app.py:162` `questions`<br>`source/core/answer.py:274` `ask_about_bill` | done |  |
 | R064 | G7.1.6 | Draft a short, polite reply that staff can edit and copy | `source/core/cases.py:123` `draft_reply`<br>`source/app.py:190` | done |  |
 | R065 | G7.1.7 | Generate both CSVs from a folder of bills | `source/run.py:18` `main`<br>`source/app.py:229` `results_page` | done | Command and button. |
-| R066 | G7.1.8 | Handle errors clearly: bad image, missing key, model error | `source/core/cases.py:51`<br>`source/core/config.py:26`<br>`source/core/llm.py:59` | partial | Bad images and a missing key are clear. An invalid key shows a long raw API error, and prints "Schema refused (400)" because every 400 is treated as a schema problem (`source/core/reader.py:205`). |
+| R066 | G7.1.8 | Handle errors clearly: bad image, missing key, model error | `source/core/cases.py:51`<br>`source/core/config.py:26`<br>`source/core/llm.py:59` | done | Bad images, a missing key and an invalid key each give a short message. |
 | R067 | G7 | The app runs end to end from the README | `source/README.md:37` | done | It starts from the README command and its screen tests pass. The CSV command was run with a real key. |
 
 ## F. Bill check and case status (guide 7.2)

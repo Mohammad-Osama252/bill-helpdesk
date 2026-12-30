@@ -67,6 +67,8 @@ Every answer is plain English, shows the figures used, and says what is missing.
 
 ### Q4. Late payment surcharges
 - List each late amount with its printed date or condition.
+- Date printed with letters missing, such as "01--CT": give the full date only if the letters left fit one
+  month and it falls within 31 days after the due date, and say the bill prints it unclearly.
 - Surcharge: the printed figure, or late amount minus `payable_within_due_date`, labelled as calculated.
 - No late amount printed: say so, and quote any wording printed instead. Do not apply a percentage.
 
@@ -137,12 +139,13 @@ Every answer is plain English, shows the figures used, and says what is missing.
 4. Scan every JSON and answer for personal identifiers before writing.
 
 A question typed in the app gets the same facts plus the bill values and check results. The number,
-payment-wording and identifier checks apply, with one retry, then a reply without figures.
+payment-wording, identifier and staff-note checks apply, with one retry, then a reply without figures.
 
 ## 8. Bill check and status
 - The four checks and the status rule are as in guide section 7.2. Tolerance is PKR 1 (units: 1 unit, **assumption**).
 - A null input or an empty tax list gives "Can't check" with the reason.
 - "Can't check" alone does not make a case "Needs review".
+- An image that looks like a photo or is tilted gets a warning for staff in the app. It does not change the status.
 
 ## 9. CSV generation
 - Questions and row order come from the blank templates in `source/templates/`.

@@ -8,6 +8,7 @@ Calculations use Decimal and round half up, only at the end.
 """
 import calendar
 import re
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 from .checks import TOLERANCE, dec
@@ -161,13 +162,43 @@ def q3_fuel(bill: _Bill):
         total=number(sum((a for a, _, _ in items), Decimal(0))))
 
 
+MONTH_CODES = [m.upper() for m in calendar.month_abbr[1:]]
+
+
+def damaged_date(condition: str, due_date):
+    """(the damaged print, its date) for a late date such as "01--CT", or None.
+
+    Some LESCO bills lose letters from the month. The date is worked out only if the letters left
+    fit one month, and that month puts it within 31 days after the due date.
+    """
+    found = re.search(r"\b(\d{1,2})-{2,}([A-Z]{1,2})\b", condition, re.I)
+    if not found or due_date is None:
+        return None
+    months = [n for n, code in enumerate(MONTH_CODES, 1) if code.endswith(found[2].upper())]
+    if len(months) != 1:
+        return None
+    due = date.fromisoformat(due_date)
+    for year in (due.year, due.year + 1):
+        try:
+            day = date(year, months[0], int(found[1]))
+        except ValueError:
+            return None
+        if 0 < (day - due).days <= 31:
+            return found[0], f"{day.day} {calendar.month_name[day.month]} {day.year}"
+    return None
+
+
 def q4_late(bill: _Bill):
     within = dec(bill.level1.payable_within_due_date)
     printed = [(p.condition, dec(p.amount), dec(p.surcharge)) for p in bill.extras.late_payments]
     if not printed and bill.level1.payable_after_due_date is not None:
         printed = [("after the due date", dec(bill.level1.payable_after_due_date), None)]
-    entries = []
+    entries, damaged = [], {}
     for condition, amount, surcharge in printed:
+        repaired = damaged_date(condition, bill.level1.due_date)
+        if repaired:
+            damaged[repaired[0]] = repaired[1]
+            condition = condition.replace(*repaired)
         source = None if surcharge is None else "printed on the bill"
         if surcharge is None and amount is not None and within is not None and amount >= within:
             surcharge = amount - within
@@ -178,6 +209,8 @@ def q4_late(bill: _Bill):
               "payable_by_due_date": number(within),
               "late_amounts": entries,
               "wording_printed_instead": bill.extras.payable_after_text}
+    if damaged:
+        common["dates_printed_unclearly"] = damaged
     if all(e["amount_payable"] is None for e in entries):
         return _unavailable("The bill prints no late payment amount. Do not apply a percentage.",
                             **common)
