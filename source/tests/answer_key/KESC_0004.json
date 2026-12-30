@@ -1,0 +1,226 @@
+{
+  "level1": {
+    "provider": "KE",
+    "tariff": "A1-R",
+    "sanctioned_load_kw": 10,
+    "bill_month": "2026-06",
+    "reading_date": "2026-06-25",
+    "issue_date": "2026-06-29",
+    "due_date": "2026-07-13",
+    "previous_reading": null,
+    "current_reading": null,
+    "units_consumed": 901,
+    "charges": [
+      {
+        "type": "fixed",
+        "amount": 3375.0
+      },
+      {
+        "type": "energy",
+        "amount": 26257.99
+      },
+      {
+        "type": "energy",
+        "amount": 6582.43
+      },
+      {
+        "type": "quarterly_adjustment",
+        "amount": -1442.74
+      },
+      {
+        "type": "quarterly_adjustment",
+        "amount": 61.1
+      },
+      {
+        "type": "fpa",
+        "amount": 354.19
+      },
+      {
+        "type": "surcharge",
+        "amount": 2910.04
+      }
+    ],
+    "total_charges": 38098.01,
+    "taxes": [
+      {
+        "type": "electricity_duty",
+        "amount": 520.85
+      },
+      {
+        "type": "gst",
+        "amount": 6951.39
+      }
+    ],
+    "total_taxes": 7472.24,
+    "current_bill": 45570.25,
+    "arrears": -91877.02,
+    "payable_within_due_date": 0,
+    "payable_after_due_date": 0
+  },
+  "extras": {
+    "multiplying_factor": null,
+    "registers": [
+      {
+        "label": "Energy - Off Peak",
+        "previous_reading": 1163.29,
+        "current_reading": 1923.73,
+        "units": 760.44
+      },
+      {
+        "label": "Energy - Peak",
+        "previous_reading": 402.35,
+        "current_reading": 542.85,
+        "units": 140.5
+      },
+      {
+        "label": "Import Energy Off Peak",
+        "previous_reading": 10865.55,
+        "current_reading": 12238.4,
+        "units": 1372.85
+      },
+      {
+        "label": "Import Energy Peak",
+        "previous_reading": 4.97,
+        "current_reading": 6.53,
+        "units": 1.56
+      }
+    ],
+    "history_columns": {
+      "units": true,
+      "billed_amount": true,
+      "payment": true
+    },
+    "history": [
+      {
+        "month": "2025-06",
+        "units": 943,
+        "billed_amount": null,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2025-07",
+        "units": 637,
+        "billed_amount": null,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2025-08",
+        "units": 665,
+        "billed_amount": null,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2025-09",
+        "units": 555,
+        "billed_amount": null,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2025-10",
+        "units": 522,
+        "billed_amount": null,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2025-11",
+        "units": 143,
+        "billed_amount": null,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2025-12",
+        "units": 121,
+        "billed_amount": null,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2026-01",
+        "units": 114,
+        "billed_amount": null,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2026-02",
+        "units": 131,
+        "billed_amount": null,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2026-03",
+        "units": 187,
+        "billed_amount": 13564.05,
+        "payment": 29351.0,
+        "payment_date": "2025-10-07",
+        "unreadable": []
+      },
+      {
+        "month": "2026-04",
+        "units": 298,
+        "billed_amount": 18957.94,
+        "payment": 27914.0,
+        "payment_date": "2025-11-06",
+        "unreadable": []
+      },
+      {
+        "month": "2026-05",
+        "units": 599,
+        "billed_amount": 32842.35,
+        "payment": 3531.0,
+        "payment_date": "2025-12-06",
+        "unreadable": []
+      },
+      {
+        "month": "2026-06",
+        "units": 901,
+        "billed_amount": null,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      }
+    ],
+    "fuel_adjustments": [
+      {
+        "amount": 354.19,
+        "month": "2026-04",
+        "units": 297.46
+      }
+    ],
+    "late_payments": [
+      {
+        "condition": "14-Jul-26 to 16-Jul-26",
+        "amount": 0,
+        "surcharge": null
+      },
+      {
+        "condition": "After 16-Jul-26",
+        "amount": 0,
+        "surcharge": null
+      }
+    ],
+    "payable_after_text": null,
+    "net_metering_evidence": [
+      "Import Energy Off Peak register",
+      "Import Energy Peak register",
+      "Net Metering Benefit"
+    ],
+    "net_metering_credit": -114640.13
+  }
+}

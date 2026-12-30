@@ -1,0 +1,180 @@
+{
+  "level1": {
+    "provider": "LESCO",
+    "tariff": "A-1b(03)T",
+    "sanctioned_load_kw": 10,
+    "bill_month": "2026-07",
+    "reading_date": "2026-07-17",
+    "issue_date": "2026-07-20",
+    "due_date": "2026-07-30",
+    "previous_reading": null,
+    "current_reading": null,
+    "units_consumed": null,
+    "charges": [
+      {
+        "type": "energy",
+        "amount": 17367.77
+      }
+    ],
+    "total_charges": 17367.77,
+    "taxes": [],
+    "total_taxes": 3358.23,
+    "current_bill": 20726,
+    "arrears": -75496,
+    "payable_within_due_date": -54770,
+    "payable_after_due_date": null
+  },
+  "extras": {
+    "multiplying_factor": 1,
+    "registers": [
+      {
+        "label": null,
+        "previous_reading": 11561,
+        "current_reading": 12578,
+        "units": 1017
+      },
+      {
+        "label": null,
+        "previous_reading": 3260,
+        "current_reading": 3562,
+        "units": 302
+      },
+      {
+        "label": null,
+        "previous_reading": 21822,
+        "current_reading": 22859,
+        "units": 1037
+      },
+      {
+        "label": null,
+        "previous_reading": 5,
+        "current_reading": 5,
+        "units": null
+      }
+    ],
+    "history_columns": {
+      "units": true,
+      "billed_amount": true,
+      "payment": true
+    },
+    "history": [
+      {
+        "month": "2025-07",
+        "units": null,
+        "billed_amount": -35552,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": [
+          "units"
+        ]
+      },
+      {
+        "month": "2025-08",
+        "units": 225,
+        "billed_amount": -21364,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2025-09",
+        "units": -142,
+        "billed_amount": -22475,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2025-10",
+        "units": -176,
+        "billed_amount": -21274,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2025-11",
+        "units": -440,
+        "billed_amount": -20094,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2025-12",
+        "units": -162,
+        "billed_amount": -29501,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2026-01",
+        "units": 359,
+        "billed_amount": -8052,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2026-02",
+        "units": -809,
+        "billed_amount": -6686,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2026-03",
+        "units": -818,
+        "billed_amount": -38209,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2026-04",
+        "units": -402,
+        "billed_amount": -34226,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2026-05",
+        "units": -1955,
+        "billed_amount": -30243,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      },
+      {
+        "month": "2026-06",
+        "units": -152,
+        "billed_amount": -75496,
+        "payment": null,
+        "payment_date": null,
+        "unreadable": []
+      }
+    ],
+    "fuel_adjustments": [],
+    "late_payments": [
+      {
+        "condition": "Upto 03/08/26",
+        "amount": null,
+        "surcharge": 0
+      },
+      {
+        "condition": "After 03/08/26",
+        "amount": null,
+        "surcharge": 0
+      }
+    ],
+    "payable_after_text": "NOT TO BE PAID",
+    "net_metering_evidence": [
+      "NET METERING CONNECTION",
+      "CR balance on amount payable"
+    ],
+    "net_metering_credit": null
+  }
+}
