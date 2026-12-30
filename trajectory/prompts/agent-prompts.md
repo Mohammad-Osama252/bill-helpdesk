@@ -19,3 +19,6 @@ CSV templates. Then start stage 1. I'm on Windows.
 
 ## 2026-12-30, stage 4
 Do stage 4: Attaching the 5 training bills, `source/core/llm.py` and `source/core/config.py`.
+
+## 2026-12-30, stage 5
+Do stage 5

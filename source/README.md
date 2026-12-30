@@ -1,6 +1,6 @@
 # Bill Helpdesk (Challenge 002)
 
-Status: stage 4 (bill reading). App and CSV commands are not built yet.
+Status: stage 5 (bill checks and calculations). Answering, CSV commands and the app are not built yet.
 
 ## Runtime
 Python 3.13. Dependencies are pinned in `requirements.txt`.
