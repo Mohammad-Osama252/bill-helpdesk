@@ -1,6 +1,6 @@
 # Bill Helpdesk (Challenge 002)
 
-Status: stage 7 (CSV generation). The app is not built yet.
+A helpdesk screen and a CSV command that read K-Electric, LESCO and IESCO bills, check them and answer customer questions.
 
 ## Runtime
 Python 3.13. Dependencies are pinned in `requirements.txt`.
@@ -23,6 +23,22 @@ data\train\bills\        5 images
 data\test\bills\         10 images
 data\test\csv\           level1.csv, level2.csv
 ```
+
+## Start the app
+From the repo root:
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run source\app.py
+```
+It opens at http://localhost:8501.
+
+1. Upload one or more PNG or JPG bills on the left and select **Read bills**.
+2. Open a case to see the image, the extracted details, the four bill checks, the status and the history.
+3. In **Questions and reply**, type a customer's question or pick one of the twelve, then edit and copy
+   the draft reply. Nothing is sent.
+4. **Generate CSV files** runs the same code as `run.py` on a folder of bills. It will not overwrite
+   `output/` with bills other than the ten in the templates.
+
+Cases and drafts are kept only while the browser tab is open. After changing `source\.env`, restart the app.
 
 ## Test and score the reader
 ```powershell
