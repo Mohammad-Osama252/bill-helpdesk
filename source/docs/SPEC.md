@@ -129,11 +129,15 @@ Every answer is plain English, shows the figures used, and says what is missing.
 
 ## 7. Answering
 1. Python builds the facts for each question, including the calculated figures.
-2. One model call per bill words all 12 answers from those facts.
-3. Code checks that each number in an answer is in its facts. If not, use a plain answer built in code.
+2. Code also builds a plain answer for each question. One model call per bill words all 12 answers
+   from the facts and those drafts.
+3. A wording is used only if every number in it is in the facts, the question or the draft, its headline
+   figures are present, estimates are labelled and it does not say the customer did not pay.
+   Otherwise the plain answer is used. A failed model call stops with an error.
 4. Scan every JSON and answer for personal identifiers before writing.
 
-A question typed in the app uses the same facts and checks.
+A question typed in the app gets the same facts plus the bill values and check results. The number,
+payment-wording and identifier checks apply, with one retry, then a reply without figures.
 
 ## 8. Bill check and status
 - The four checks and the status rule are as in guide section 7.2. Tolerance is PKR 1 (units: 1 unit, **assumption**).

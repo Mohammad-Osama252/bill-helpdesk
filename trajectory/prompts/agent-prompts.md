@@ -22,3 +22,6 @@ Do stage 4: Attaching the 5 training bills, `source/core/llm.py` and `source/cor
 
 ## 2026-12-30, stage 5
 Do stage 5
+
+## 2026-12-30, stage 6
+Do stage 6
